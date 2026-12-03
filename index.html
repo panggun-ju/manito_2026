@@ -110,7 +110,7 @@ sky.position.set(-16,3,1);sky.rotation.y=Math.PI/2;S.add(sky);
 const SN=700,snP=new Float32Array(SN*3);for(let i=0;i<SN;i++){snP[i*3]=-8.4-Math.random()*7;snP[i*3+1]=Math.random()*8;snP[i*3+2]=-6+Math.random()*14}
 const snG=new THREE.BufferGeometry();snG.setAttribute('position',new THREE.BufferAttribute(snP,3));
 S.add(new THREE.Points(snG,new THREE.PointsMaterial({size:.09,map:glow,transparent:true,depthWrite:false,color:0xffffff})));
-S.add(Object.assign(new THREE.PointLight(0x6f8cff,.6,8),{position:new THREE.Vector3(-7,3,1)}));
+{const wl=new THREE.PointLight(0x6f8cff,.6,8);wl.position.set(-7,3,1);S.add(wl)}
 // rug
 const rug=new THREE.Mesh(new THREE.CircleGeometry(4.2,64),std({map:ctex(512,512,(g,w)=>{const c=['#8e1426','#e9d6a8','#1e5a3a','#8e1426','#e9d6a8','#8e1426'];c.forEach((k,i)=>{g.fillStyle=k;g.beginPath();g.arc(256,256,256-i*42,0,7);g.fill()})}),roughness:1}));
 rug.rotation.x=-Math.PI/2;rug.position.set(0,.01,-1.5);rug.receiveShadow=true;S.add(rug);
